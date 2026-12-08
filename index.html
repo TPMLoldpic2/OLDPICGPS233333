@@ -622,6 +622,9 @@ body.intro-open{overflow:hidden}
 .camera-reminder-option[hidden]{display:none!important;}
 .camera-reminder-option input{appearance:auto;-webkit-appearance:auto;width:17px;height:17px;accent-color:#803d30;margin:0;flex:0 0 17px;}
 .notice-scroll h3[data-icon="warning"]{--notice-icon:var(--ico-warning)}
+
+/* V96: gift availability */
+#menuGift[data-stock="available"] #giftStatusText{color:#526b46;font-weight:650}#menuGift[data-stock="soldout"] #giftStatusText{color:#943e32;font-weight:650}#dialog[data-kind="gift"] #dialogCancel{display:none}#dialog[data-kind="gift"] #dialogConfirm{width:100%}#dialog[data-kind="gift"] .dialog-actions{display:flex} 
 </style></head><body class="intro-open">
 <section class="splash-overlay" id="splashOverlay" aria-label="城西尋影開場" role="status">
  <div class="splash-content">
@@ -663,7 +666,7 @@ body.intro-open{overflow:hidden}
 <div class="bottom-shade" id="shade"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="歷史地點故事"><button type="button" class="handle sheet-grip" id="sheetGrip" aria-label="展開景點圖卡" aria-expanded="false"></button><div class="sheet-head"><div class="sheet-heading"><small id="sheetEra">歷史影像</small><h2 id="sheetTitle">歷史景點</h2></div><button type="button" class="x" id="closeSheet" aria-label="關閉故事"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="actions"><button type="button" class="btn primary" id="navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M9 5h10v10"/></svg><span>步行導航</span></button><button type="button" class="btn" id="checkin">◉ 到點打卡</button></div><div class="sheet-scroll"><div id="photoBox" class="photo-wrap"></div><div id="photoLabel" class="photo-label"></div><p class="now" id="sheetNow" hidden></p><aside class="market-reminder" id="marketReminder" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><div><strong>尋影小提醒</strong><p>昔日中華商場位於今日中華路中央，請於中華路兩側人行道打卡及進行影像對照，無須進入車道。</p></div></aside><p class="story" id="sheetStory"></p><div class="distance-card" id="sheetState" aria-live="polite"></div><div class="details"><a href="#" id="archive" target="_blank" rel="noopener">查看北市圖館藏</a><a href="#" id="playLink" style="display:none">看動圖</a></div><section class="era-collection" id="eraCollection" hidden><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 3 7M3 5v6h6M12 7v5l3 2"/></svg>穿越不同年代</h3><div class="era-gallery" id="eraGallery"></div></section></div></section>
 <div class="dialog" id="dialog" inert role="dialog" aria-modal="true" aria-labelledby="dialogTitle" aria-describedby="dialogText"><div class="dialog-card"><h3 id="dialogTitle"></h3><div class="dialog-scroll" id="dialogScroll" tabindex="0"><p id="dialogText"></p><div id="yearChoices" class="year-choices" hidden></div></div><label class="camera-reminder-option" id="cameraReminderOption" hidden><input id="cameraSkipReminder" type="checkbox"><span id="cameraSkipLabel">不再提醒</span></label><div class="dialog-actions"><button type="button" class="btn" id="dialogCancel">稍後</button><button type="button" class="btn primary" id="dialogConfirm">繼續</button></div></div></div>
-<section class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="help-paper menu-paper"><div class="help-top"><div><small>OLD TAIPEI · GUIDE</small><h2 id="menuTitle">尋影指南</h2></div><button type="button" class="x" id="closeHelp" aria-label="關閉功能選單">×</button></div><nav class="archive-menu" id="menuMain" aria-label="尋影指南"><button class="menu-entry" id="menuRules" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H3z M21 5.5h-6a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h6z"/></svg></span><span class="menu-copy"><b>遊戲規則</b><small>探索方式與集章說明</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuNotice" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg></span><span class="menu-copy"><b>尋影須知</b><small>定位、導航與安全聲明</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuAbout" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 3l9 6M4 10h16M6 10v8m4-8v8m4-8v8m4-8v8M3 21h18M4 18h16"/></svg></span><span class="menu-copy"><b>關於我們</b><small>連結尚未公布</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuEvent" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 10h17m-12 4h2m3 0h2m-7 3h2"/></svg></span><span class="menu-copy"><b>活動資訊</b><small>活動連結尚未公布</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuSurvey" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10l1.5 1.5L12 9m2 2h2m-8 5 1.5 1.5L12 15m2 2h2"/></svg></span><span class="menu-copy"><b>填問卷</b><small>問卷連結尚未公布</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button></nav><div id="menuRulesBody" class="rules-body" hidden><button type="button" class="menu-back" id="menuBack">‹ 返回尋影指南</button><p>點選地圖照片，閱讀故事，按「步行導航」前往景點。</p><p id="rulesScore">抵達後按「到點打卡」，同意 GPS 定位並確認抵達，即可集章。全部集滿為 100 分。</p><p>打卡後可觀看影片（如有）或開啟對照相機，調整老照片透明度。</p><button type="button" id="helpStart" class="btn primary">開始尋影</button></div></div></section>
+<section class="help-overlay" id="helpOverlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle"><div class="help-paper menu-paper"><div class="help-top"><div><small>OLD TAIPEI · GUIDE</small><h2 id="menuTitle">尋影指南</h2></div><button type="button" class="x" id="closeHelp" aria-label="關閉功能選單">×</button></div><nav class="archive-menu" id="menuMain" aria-label="尋影指南"><button class="menu-entry" id="menuRules" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5h6a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H3z M21 5.5h-6a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h6z"/></svg></span><span class="menu-copy"><b>遊戲規則</b><small>探索方式與集章說明</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuNotice" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg></span><span class="menu-copy"><b>尋影須知</b><small>定位、導航與安全聲明</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuAbout" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 3l9 6M4 10h16M6 10v8m4-8v8m4-8v8m4-8v8M3 21h18M4 18h16"/></svg></span><span class="menu-copy"><b>關於我們</b><small>連結尚未公布</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuEvent" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 10h17m-12 4h2m3 0h2m-7 3h2"/></svg></span><span class="menu-copy"><b>活動資訊</b><small>活動連結尚未公布</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuSurvey" type="button"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8 10l1.5 1.5L12 9m2 2h2m-8 5 1.5 1.5L12 15m2 2h2"/></svg></span><span class="menu-copy"><b>填問卷</b><small>問卷連結尚未公布</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button><button class="menu-entry" id="menuGift" type="button" aria-label="禮物庫存，點選更新狀態"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="1"/><rect x="3" y="6" width="18" height="4" rx="1"/><path d="M12 6v15M12 6C3 6 6-1 12 6C18-1 21 6 12 6"/></svg></span><span class="menu-copy"><b>禮物庫存</b><small id="giftStatusText" role="status" aria-live="polite">確認供應狀態中…</small></span><svg class="menu-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 6a5 5 0 1 0 .2 4M13 2v4H9"/></svg></button></nav><div id="menuRulesBody" class="rules-body" hidden><button type="button" class="menu-back" id="menuBack">‹ 返回尋影指南</button><p>點選地圖照片，閱讀故事，按「步行導航」前往景點。</p><p id="rulesScore">抵達後按「到點打卡」，同意 GPS 定位並確認抵達，即可集章。全部集滿為 100 分。</p><p>打卡後可觀看影片（如有）或開啟對照相機，調整老照片透明度。</p><button type="button" id="helpStart" class="btn primary">開始尋影</button></div></div></section>
 <section class="passport-overlay" id="passportOverlay" role="dialog" aria-modal="true" aria-label="集章簿"><div class="passport-paper"><div class="passport-head"><div><small>COLLECTION BOOK</small><h2>城西集章簿</h2><p id="passportSummary">景點資料載入中</p></div><button type="button" id="closePassport" aria-label="關閉集章簿">×</button></div><div class="stamp-grid" id="stampGrid"></div><p class="passport-note" id="passportNote">到現場點選「到點打卡」即可集章。章與分數只儲存在這個瀏覽器，不需要登入，也不會保存 GPS 軌跡。</p><button type="button" class="clear-progress" id="clearProgress">清除我的遊戲紀錄</button><p class="clear-note">只刪除本網站的集章紀錄，不會刪除瀏覽器歷史紀錄或地圖快取。</p></div></section><div class="video-overlay" id="videoOverlay"><button type="button" class="close-video" id="closeVideo" aria-label="關閉影片">×</button><video id="vid" playsinline controls preload="none"></video></div>
 </div>
 
@@ -1394,6 +1397,51 @@ async function discoverMedia(){
  window.dispatchEvent(new Event('cx-intro-ready'));
 }
 window.addEventListener('cx-intro-ended',()=>{map.invalidateSize();if(!seenNotice())showNoticeGate()});
+
+// V96: public, read-only gift availability; never blocks intro or changes progress.
+const GIFT_STATUS_URL='https://script.google.com/macros/s/AKfycbyQOLKG3ITCZ3pBlU4t8sfI0Kqo2K0jESn45ClHl6j2Nn28y5bbSm2eOUo3lCppY6mG/exec';
+let giftIntroEnded=false,giftStartupPending=true,giftState=null,giftRequest=null,giftPopupShown=false,giftWaitObserver=null;
+function renderGiftStatus(value){
+ giftState=value;
+ const el=$('menuGift');el.dataset.stock=value===true?'soldout':value===false?'available':'unknown';
+ $('giftStatusText').textContent=value===true?'今日禮物已送完':value===false?'贈品供應中':'暫時無法確認供應狀態';
+}
+function maybeShowGiftNotice(){
+ if(!giftIntroEnded||!giftStartupPending||giftPopupShown||giftState!==true||document.hidden)return;
+ if(document.querySelector('#noticeOverlay:not([hidden]),#splashOverlay,#sheet.open,#dialog.open,#helpOverlay.open,#passportOverlay.open,#videoOverlay.open,#cameraOverlay.open'))return;
+ giftPopupShown=true;giftStartupPending=false;giftWaitObserver?.disconnect();
+ promptModal('今日禮物已送完','感謝大家的熱情參與，歡迎繼續探索城西的歷史記憶！','繼續探索','關閉');
+ $('dialog').dataset.kind='gift';
+}
+async function refreshGiftStatus(){
+ if(giftRequest)return giftRequest;
+ giftRequest=(async()=>{
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+ const url=new URL(GIFT_STATUS_URL);url.searchParams.set('_',String(Date.now()));
+ const response=await fetch(url.href,{cache:'no-store',credentials:'omit',signal:controller.signal});
+ if(!response.ok)throw new Error('HTTP '+response.status);
+ const data=await response.json();
+ const value=data.soldOut===true&&data.status==='今日禮物已送完'?true:data.soldOut===false&&data.status==='贈品供應中'?false:null;
+ renderGiftStatus(value);
+ }catch(err){renderGiftStatus(null);console.info('贈品供應狀態暫時無法確認',err.message)}finally{clearTimeout(timer)}
+ if(giftState===false)giftStartupPending=false;
+ maybeShowGiftNotice();
+ })().finally(()=>{giftRequest=null});
+ return giftRequest;
+}
+$('menuGift').onclick=()=>refreshGiftStatus();
+$('helpReel').addEventListener('click',()=>refreshGiftStatus());
+window.addEventListener('cx-intro-ended',()=>{
+ giftIntroEnded=true;
+ giftWaitObserver=new MutationObserver(maybeShowGiftNotice);
+ for(const id of ['noticeOverlay','sheet','dialog','helpOverlay','passportOverlay','videoOverlay','cameraOverlay'])giftWaitObserver.observe($(id),{attributes:true,attributeFilter:['class','hidden']});
+ maybeShowGiftNotice();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted){giftStartupPending=true;giftPopupShown=false;renderGiftStatus(null);if(giftIntroEnded){giftWaitObserver?.disconnect();giftWaitObserver=new MutationObserver(maybeShowGiftNotice);for(const id of ['noticeOverlay','sheet','dialog','helpOverlay','passportOverlay','videoOverlay','cameraOverlay'])giftWaitObserver.observe($(id),{attributes:true,attributeFilter:['class','hidden']})}refreshGiftStatus()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeShowGiftNotice()});
+refreshGiftStatus();
+
 // 返回原分頁、切換分頁或從其他分頁清除紀錄時，也立即刷新畫面。
 window.addEventListener('pageshow',()=>{if(!siteDataReady)return;loadProgress();refreshProgress();if(selected!==null)updateStatus()});
 window.addEventListener('storage',e=>{if(siteDataReady&&(e.key===SAVE_KEY||LEGACY_KEYS.includes(e.key)||e.key===null)){loadProgress();refreshProgress();if(selected!==null)updateStatus()}});
