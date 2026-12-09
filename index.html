@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#853a2c"><title>城西尋影｜街區歷史集章</title>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#853a2c"><meta name="cx-game-version" content="V98">
+<title>城西尋影｜街區歷史集章</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
 <style>
 :root{--wine:#853a2c;--wine2:#a2684f;--cream:#f2e9d8;--paper:#faf4e8;--ink:#3a322a;--muted:#857665;--line:#cdbda3;--serif:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--sans:system-ui,-apple-system,"Noto Sans TC",sans-serif}
@@ -1413,8 +1414,13 @@ function maybeShowGiftNotice(){
  promptModal('今日禮物已送完','感謝大家的熱情參與，歡迎繼續探索城西的歷史記憶！','繼續探索','關閉');
  $('dialog').dataset.kind='gift';
 }
-// V97: use Google's read-only JSONP response to avoid cross-origin fetch restrictions.
-function requestGiftStatus(){
+// V98: validate both public read-only transports; no login or intro blocking.
+function validGiftData(data){
+ if(data?.soldOut===true&&data.status==='今日禮物已送完')return data;
+ if(data?.soldOut===false&&data.status==='贈品供應中')return data;
+ throw new Error('回傳狀態不符合試算表的兩種設定');
+}
+function requestGiftJsonp(){
  return new Promise((resolve,reject)=>{
   const callback='cxGift_'+Date.now()+'_'+Math.random().toString(36).slice(2);
   const script=document.createElement('script');
@@ -1422,25 +1428,46 @@ function requestGiftStatus(){
   const finish=(err,data)=>{
    if(settled)return;settled=true;
    clearTimeout(timer);script.remove();delete window[callback];
-   if(err)reject(err);else resolve(data);
+   if(err)reject(err);else {try{resolve(validGiftData(data))}catch(e){reject(e)}}
   };
   window[callback]=data=>finish(null,data);
-  script.onerror=()=>finish(new Error('無法讀取贈品狀態（請確認網頁應用程式的公開存取權限）'));
-  script.onload=()=>{if(!settled)finish(new Error('未收到贈品狀態回呼，請確認 Apps Script 已部署新版'))};
-  const url=new URL(GIFT_STATUS_URL);url.searchParams.set('callback',callback);url.searchParams.set('_',String(Date.now()));
-  script.src=url.href;script.async=true;script.referrerPolicy='no-referrer';
-  timer=setTimeout(()=>finish(new Error('贈品狀態查詢逾時')),15000);
+  script.onerror=()=>finish(new Error('JSONP：瀏覽器未能載入 Google 回應'));
+  script.onload=()=>{if(!settled)finish(new Error('JSONP：未收到回呼'))};
+  const url=new URL(GIFT_STATUS_URL);url.searchParams.set('callback',callback);
+  script.src=url.href;script.async=true;
+  timer=setTimeout(()=>finish(new Error('JSONP：查詢逾時')),20000);
   try{document.head.appendChild(script)}catch(err){finish(err)}
  });
 }
+async function requestGiftJson(){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),15000);
+ try{
+  const url=new URL(GIFT_STATUS_URL);url.searchParams.set('t',String(Date.now()));
+  const response=await fetch(url.href,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',signal:controller.signal});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  return validGiftData(await response.json());
+ }finally{clearTimeout(timer)}
+}
+async function requestGiftStatus(){
+ let jsonpError;
+ const primary=requestGiftJsonp().catch(e=>{jsonpError=e;throw e});
+ // Start the backup after a short delay, or immediately if JSONP fails.
+ let completed=false;
+ primary.then(()=>{completed=true},()=>{});
+ const fallback=Promise.race([new Promise(r=>setTimeout(r,2500)),primary.catch(()=>{})]).then(()=>completed?primary:requestGiftJson());
+ try{return await Promise.any([primary,fallback])}
+ catch(e){throw new Error((jsonpError?.message||'JSONP 失敗')+'；JSON：'+(e.errors?.[1]?.message||'讀取失敗'))}
+}
 async function refreshGiftStatus(){
  if(giftRequest)return giftRequest;
+ $('giftStatusText').textContent='確認供應狀態中…';
  giftRequest=(async()=>{
  try{
  const data=await requestGiftStatus();
  const value=data?.soldOut===true&&data.status==='今日禮物已送完'?true:data?.soldOut===false&&data.status==='贈品供應中'?false:null;
  renderGiftStatus(value);
- }catch(err){renderGiftStatus(null);console.info('贈品供應狀態暫時無法確認',err.message)}
+ }catch(err){renderGiftStatus(null);console.info('贈品供應狀態暫時無法確認',err.message);if(new URLSearchParams(location.search).get('giftdebug')==='1')$('giftStatusText').textContent='V98：'+err.message}
  if(giftState===false)giftStartupPending=false;
  maybeShowGiftNotice();
  })().finally(()=>{giftRequest=null});
